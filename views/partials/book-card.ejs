@@ -1,0 +1,50 @@
+<div class="book-card">
+  <div class="book-card-cover">
+    <% if (book.isbn) { %>
+      <img
+        src="https://covers.openlibrary.org/b/isbn/<%= book.isbn %>-M.jpg"
+        alt="Cover of <%= book.title %>"
+        onerror="this.style.display='none';"
+      />
+    <% } %>
+  </div>
+
+  <div class="book-card-body">
+    <h2 class="book-title"><%= book.title %></h2>
+    <% if (book.author) { %>
+      <p class="book-author"><%= book.author %></p>
+    <% } %>
+
+    <div class="book-meta">
+      <% if (book.rating) { %>
+        <span class="badge">Rating: <%= book.rating %>/10</span>
+      <% } %>
+      <% if (book.date_read) { %>
+        <span class="badge">
+          Read: <%= new Date(book.date_read).toDateString() %>
+        </span>
+      <% } %>
+    </div>
+
+    <% if (book.notes) { %>
+      <p class="book-notes"><%= book.notes %></p>
+    <% } %>
+
+    <% if (book.isbn) { %>
+      <p class="book-isbn">ISBN: <%= book.isbn %></p>
+    <% } %>
+
+    <div class="book-actions">
+      <form action="/books/<%= book.id %>/edit" method="get">
+        <button type="submit" class="button small">Edit</button>
+      </form>
+      <form
+        action="/books/<%= book.id %>/delete"
+        method="post"
+        onsubmit="return confirm('Delete this book?');"
+      >
+        <button type="submit" class="button small danger">Delete</button>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Book Notes App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="/books" class="logo">Book Notes</a>
+      <nav class="nav">
+        <a href="/books">All Books</a>
+        <a href="/books/new">Add Book</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <%- body %>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Built as a capstone project inspired by Derek Sivers.</p>
+    </div>
+  </footer>
+
+  <script src="/main.js"></script>
+</body>
+</html>

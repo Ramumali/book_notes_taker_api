@@ -1,0 +1,279 @@
+/* public/styles.css */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #f5f5f5;
+  color: #222;
+}
+
+/* Layout */
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.header {
+  background-color: #222;
+  color: #fff;
+  padding: 12px 0;
+  margin-bottom: 16px;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.nav a {
+  margin-left: 12px;
+  color: #ddd;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: #fff;
+}
+
+.main-content {
+  min-height: 70vh;
+  padding-bottom: 40px;
+}
+
+.footer {
+  padding: 12px 0;
+  background-color: #222;
+  color: #aaa;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Headings */
+
+h1 {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+/* Toolbar and buttons */
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sort-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sort-controls span {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.sort-controls a {
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-decoration: none;
+  color: #333;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+}
+
+.sort-controls a.active {
+  background-color: #222;
+  color: #fff;
+  border-color: #222;
+}
+
+.button {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background-color: #eee;
+  color: #222;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.button:hover {
+  background-color: #ddd;
+}
+
+.button.primary {
+  background-color: #0074d9;
+  color: #fff;
+  border-color: #0060b7;
+}
+
+.button.primary:hover {
+  background-color: #005fb7;
+}
+
+.button.secondary {
+  background-color: #fff;
+}
+
+.button.small {
+  padding: 4px 8px;
+  font-size: 0.8rem;
+}
+
+.button.danger {
+  border-color: #c0392b;
+  background-color: #e74c3c;
+  color: #fff;
+}
+
+.button.danger:hover {
+  background-color: #c0392b;
+}
+
+/* Book list */
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.book-card {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.book-card-cover img {
+  width: 90px;
+  height: auto;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.book-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.book-title {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.book-author {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.book-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #eee;
+  font-size: 0.75rem;
+  color: #555;
+}
+
+.book-notes {
+  font-size: 0.9rem;
+  margin: 0 0 8px;
+}
+
+.book-isbn {
+  font-size: 0.8rem;
+  color: #666;
+  margin: 0 0 8px;
+}
+
+.book-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 6px;
+}
+
+/* Forms */
+
+.form {
+  max-width: 600px;
+  background-color: #fff;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.form-row {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row label {
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.form-row input,
+.form-row textarea,
+.form-row select {
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font: inherit;
+}
+
+.form-row small {
+  font-size: 0.75rem;
+  color: #666;
+  margin-top: 4px;
+}
+
+.form-actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .book-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .book-card-cover img {
+    width: 120px;
+  }
+}

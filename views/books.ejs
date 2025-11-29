@@ -1,0 +1,22 @@
+<h1>Your Book Notes</h1>
+
+<div class="toolbar">
+  <div class="sort-controls">
+    <span>Sort by:</span>
+    <a href="/books?sort=recency" class="<%= sort === 'recency' ? 'active' : '' %>">Recent</a>
+    <a href="/books?sort=rating" class="<%= sort === 'rating' ? 'active' : '' %>">Rating</a>
+    <a href="/books?sort=title" class="<%= sort === 'title' ? 'active' : '' %>">Title</a>
+  </div>
+
+  <a href="/books/new" class="button primary">+ Add new book</a>
+</div>
+
+<% if (!books || books.length === 0) { %>
+  <p>You have not added any books yet. Click "Add new book" to get started.</p>
+<% } else { %>
+  <div class="book-grid">
+    <% books.forEach(function(book) { %>
+      <%- include("partials/book-card", { book: book }) %>
+    <% }); %>
+  </div>
+<% } %>
